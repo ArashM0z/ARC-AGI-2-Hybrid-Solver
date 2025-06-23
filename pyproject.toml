@@ -1,5 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "arc-prize"
-version = "0.1.0"
-requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "anthropic>=0.34", "openai>=1.40"]
+version = "0.3.0"
+description = "ARC Prize solver: DSL primitives + program search + optional LLM proposer"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Arash Mozhdehi" }]
+dependencies = [
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.34", "openai>=1.40"]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.5"]
+
+[project.scripts]
+arc-solve = "arc.cli:solve_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
